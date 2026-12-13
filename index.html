@@ -32,6 +32,9 @@ button{background:#6c5ce7;color:white;border:none;padding:12px;border-radius:8px
 <div id="list"></div>
 
 <script>
+const API_URL = "https://ey6r5d6a6wyp5lszxbuw7zbihy0fpgtd.lambda-url.ap-southeast-2.on.aws/";
+let notices = [];
+fetch(API_URL).then(r=>r.json()).then(d=>{notices=d; render();});
 let notices = JSON.parse(localStorage.getItem('notices')||'[]');
 let cur='All';
 function addNotice(){
