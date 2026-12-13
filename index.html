@@ -40,7 +40,7 @@ let cur='All';
 async function addNotice(){
   const t = document.getElementById('title').value.trim();
   const c = document.getElementById('club').value;
-  const x = document.getElementById('text').value.trim();
+  const x = document.getElementById('desc').value.trim();
   if(!t || !x) return alert('Title aur details bharo!');
   const d = new Date().toLocaleString('en-IN');
   
@@ -51,7 +51,7 @@ async function addNotice(){
   });
   
   document.getElementById('title').value='';
-  document.getElementById('text').value='';
+  document.getElementById('desc').value='';
   
   let res = await fetch(API_URL);
   notices = await res.json();
