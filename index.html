@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notice Radar </title>
+<style>
+body{font-family:sans-serif;background:#f5f5ff;padding:20px;max-width:600px;margin:auto}
+h1{text-align:center}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #ddd}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #ccc}
+button{background:#6c5ce7;color:white;border:none;padding:12px;border-radius:8px;width:100%;font-size:16px}
+.filter button{width:32%;background:#ddd;color:black}
+.filter button.active{background:#6c5ce7;color:white}
+</style>
+</head>
+<body>
+<h1> Notice Radar</h1>
+<p style="text-align:center">College ke saare notices, ek jagah!</p>
+
+<div class="card">
+<input id="title" placeholder="Notice Title - e.g. Hackathon Final">
+<select id="club"><option>Coding Club</option><option>Cultural Club</option><option>Sports Club</option><option>College</option></select>
+<textarea id="desc" placeholder="Details likho..."></textarea>
+<button onclick="addNotice()">Post Notice </button>
+</div>
+
+<div class="filter">
+<button class="active" onclick="show('All',this)">All</button>
+<button onclick="show('Coding Club',this)">Coding</button>
+<button onclick="show('College',this)">College</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+let notices = JSON.parse(localStorage.getItem('notices')||'[]');
+let cur='All';
+function addNotice(){
+  let n={title:title.value, club:club.value, desc:desc.value, time:new Date().toLocaleString()};
+  if(!n.title) return alert('Title daalo!');
+  notices.unshift(n); localStorage.setItem('notices', JSON.stringify(notices));
+  title.value=''; desc.value=''; render();
+}
+function show(c,btn){ cur=c; document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
+function render(){
+  list.innerHTML = notices.filter(n=>cur=='All'||n.club==cur).map(n=>`<div class="card"><b>${n.title}</b> <span style="background:#ffeaa7;padding:2px 8px;border-radius:10px;font-size:12px">${n.club}</span><p>${n.desc}</p><small>${n.time}</small></div>`).join('') || '<p style="text-align:center">Abhi koi notice nahi hai</p>';
+}
+render();
+</script>
+</body>
+</html>
