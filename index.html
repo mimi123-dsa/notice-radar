@@ -37,11 +37,25 @@ let notices = [];
 fetch(API_URL).then(r=>r.json()).then(d=>{notices=d; render();});
 let notices = JSON.parse(localStorage.getItem('notices')||'[]');
 let cur='All';
-function addNotice(){
-  let n={title:title.value, club:club.value, desc:desc.value, time:new Date().toLocaleString()};
-  if(!n.title) return alert('Title daalo!');
-  notices.unshift(n); localStorage.setItem('notices', JSON.stringify(notices));
-  title.value=''; desc.value=''; render();
+async function addNotice(){
+  const t = document.getElementById('title').value.trim();
+  const c = document.getElementById('club').value;
+  const x = document.getElementById('text').value.trim();
+  if(!t || !x) return alert('Title aur details bharo!');
+  const d = new Date().toLocaleString('en-IN');
+  
+  await fetch(API_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({title: t, club: c, text: x, date: d})
+  });
+  
+  document.getElementById('title').value='';
+  document.getElementById('text').value='';
+  
+  let res = await fetch(API_URL);
+  notices = await res.json();
+  render();
 }
 function show(c,btn){ cur=c; document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
 function render(){
